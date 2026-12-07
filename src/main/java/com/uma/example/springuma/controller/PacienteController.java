@@ -13,9 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.uma.example.springuma.model.Paciente;
-import com.uma.example.springuma.service.PacienteService;
+import com.uma.example.springuma.model.PacienteService;
 
 import jakarta.servlet.http.HttpServletResponse;
+
 @RestController
 @RequestMapping("/pacientes")
 public class PacienteController {
