@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import  java.util.Date;
+import java.util.List;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"}) 
@@ -76,5 +77,12 @@ public class Paciente {
     public void setNumHistorialClinico(int numHistorialClinico) {
         this.numHistorialClinico = numHistorialClinico;
     }
+    private List<InformeClinico> informesClinicos;
+    public List<InformeClinico> getInformesClinicos() {
+        return informesClinicos;
+    }
+    public void setInformesClinicos(List<InformeClinico> informesClinicos) {
+        this.informesClinicos = informesClinicos;
+    } 
 
 }
