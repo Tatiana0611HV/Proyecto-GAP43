@@ -30,7 +30,7 @@ public class PacienteController {
     }
 
     // Devuelve todos los pacientes
-    @GetMapping("/pacientes")
+    @GetMapping 
     public List<Paciente> getPacientes(){
         return pacienteService.getAllPacientes();
     }
