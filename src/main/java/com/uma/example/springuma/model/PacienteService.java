@@ -30,4 +30,9 @@ public class PacienteService {
         }
         return false;
     }
+
+    //ACTUALIZA
+    public Paciente updatePaciente(Paciente paciente) {
+        return pacienteRepository.saveAndFlush(paciente);
+    }
 }
