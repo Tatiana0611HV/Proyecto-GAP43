@@ -2,12 +2,19 @@ package com.uma.example.springuma.model;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.uma.example.springuma.Repository.PacienteRepository;
 
+@Service 
 public class PacienteService {
-     private final PacienteRepository pacienteRepository = null;
+     private final PacienteRepository pacienteRepository;
 
-    // LEE TODO 
+     public PacienteService(PacienteRepository pacienteRepository) {
+        this.pacienteRepository = pacienteRepository;
+     }
+
+    // LEE LO QUE HAY  
     public List<Paciente> getAllPacientes() {
         return pacienteRepository.findAll();
     }
@@ -18,7 +25,7 @@ public class PacienteService {
     }
 
     // CREA O ACTUALIZA
-    public Paciente savePaciente(Paciente paciente) {
+    public Paciente addPaciente(Paciente paciente) {
         return pacienteRepository.saveAndFlush(paciente);
     }
 
@@ -29,5 +36,13 @@ public class PacienteService {
             return true;
         }
         return false;
+    }
+
+    //ACTUALIZA  //Esto lo he cambiado para que no de error al actualizar un paciente que no existe
+    public Paciente updatePaciente(Paciente paciente) {
+        if (paciente.getId() <= 0 || !pacienteRepository.existsById(paciente.getId())) {
+        return null;
+    }
+         return pacienteRepository.saveAndFlush(paciente);
     }
 }
