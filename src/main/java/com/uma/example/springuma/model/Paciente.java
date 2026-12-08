@@ -8,7 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-
+import org.springframework.format.annotation.DateTimeFormat;
 import  java.util.Date;
 import java.util.List;
 
@@ -52,6 +52,7 @@ public class Paciente {
         this.edad = edad;
     }
     private Date fechaACV;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     public Date getFechaACV() {
         return fechaACV;
     }
@@ -72,6 +73,7 @@ public class Paciente {
     public void setAreaCerebralAfectada(String areaCerebralAfectada) {
         this.areaCerebralAfectada = areaCerebralAfectada;
     }
+    @Column(unique = true, nullable = false)
     private int numHistorialClinico;
     public int getNumHistorialClinico() {
         return numHistorialClinico;

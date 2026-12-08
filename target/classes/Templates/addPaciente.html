@@ -1,0 +1,23 @@
+<html xmlns:th="https://www.thymeleaf.org">
+<head> 
+    <title>Anyadir Paciente</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link href="paciente.css" rel="stylesheet"/>
+</head>
+   
+<body>
+	<h1>Anyadir Paciente</h1>
+ 
+    <form th:action="@{/pacientes/addPaciente}" th:object="${paciente}" th:method="post">
+    	<p>Nombre: <input type="text" th:field="*{nombre}" /></p>
+        <p>DNI: <input type="text" th:field="*{dni}" /></p>
+        <p>Edad: <input type="number" th:field="*{edad}" /></p>
+        <p>Fecha ACV: <input type="date" th:field="*{fechaACV}" /></p>
+        <p>Tipo Ictus: <input type="text" th:field="*{tipoIctus}" /></p>
+        <p>Area Cerebral Afectada: <input type="text" th:field="*{areaCerebralAfectada}" /></p>
+        <p><input class="boton" type="submit" value="Crear Paciente" /> 
+        <input  class="boton" type="reset" value="Reset" /></p>
+    </form>
+    <a th:href="@{/pacientes/listPacientes}">Atrás</a>
+</body>
+</html>
