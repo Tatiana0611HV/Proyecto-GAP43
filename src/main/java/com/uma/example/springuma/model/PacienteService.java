@@ -2,10 +2,17 @@ package com.uma.example.springuma.model;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.uma.example.springuma.Repository.PacienteRepository;
 
+@Service 
 public class PacienteService {
-     private final PacienteRepository pacienteRepository = null;
+     private final PacienteRepository pacienteRepository;
+
+     public PacienteService(PacienteRepository pacienteRepository) {
+        this.pacienteRepository = pacienteRepository;
+     }
 
     // LEE TODO 
     public List<Paciente> getAllPacientes() {
