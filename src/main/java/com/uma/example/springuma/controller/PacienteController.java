@@ -18,6 +18,7 @@ import com.uma.example.springuma.model.Paciente;
 import com.uma.example.springuma.model.PacienteService;
 
 import jakarta.servlet.http.HttpServletResponse;
+
 @RestController
 @RequestMapping("/pacientes")
 public class PacienteController {
