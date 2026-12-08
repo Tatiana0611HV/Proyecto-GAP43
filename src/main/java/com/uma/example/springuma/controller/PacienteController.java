@@ -2,7 +2,8 @@ package com.uma.example.springuma.Controller;
 
 import java.util.List;
 
-import org.springframework.http.MediaType;import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+//import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,9 +21,13 @@ import com.uma.example.springuma.model.PacienteService;
 @RestController
 @RequestMapping("/pacientes")
 public class PacienteController {
-    @Autowired
+   // @Autowired // esto es propenso a causar errores es mejor usar inyeccion por constructor
     
     private PacienteService pacienteService;
+
+    public PacienteController(PacienteService pacienteService) {  //Esta es la inyeccion por constructor lo estoy probando y no hay forma
+        this.pacienteService = pacienteService;
+    }
 
     // Devuelve todos los pacientes
     @GetMapping("/pacientes")
@@ -51,8 +56,8 @@ public class PacienteController {
         }
     }
     // Actualiza un paciente con el objeto Paciente 
-    @PutMapping("/paciente")
-    public ResponseEntity<?> updatePaciente(Paciente paciente) {
+    @PutMapping("/paciente")  //Faltaba @RequestBody en el backend he podido ver el fallo 
+    public ResponseEntity<?> updatePaciente(@RequestBody Paciente paciente) {
         // Se intenta actualizar el paciente y se devuelve un mensaje de éxito o error según corresponda
         try{
             pacienteService.updatePaciente(paciente);
