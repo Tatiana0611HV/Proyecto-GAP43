@@ -6,7 +6,6 @@ import org.springframework.http.MediaType;import org.springframework.beans.facto
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -17,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.uma.example.springuma.model.Paciente;
 import com.uma.example.springuma.model.PacienteService;
 
-import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
 @RequestMapping("/pacientes")
@@ -41,10 +39,10 @@ public class PacienteController {
     // "/paciente" es la URL del endpoint.
     // consumes = application/json indica que espera recibir un JSON.
     @PostMapping(value = "/paciente", consumes = {MediaType.APPLICATION_JSON_VALUE})
-    public ResponseEntity<?> savePaciente(@RequestBody Paciente paciente) {
+    public ResponseEntity<?> addPaciente(@RequestBody Paciente paciente) {
         // Se intenta guardar el paciente y se devuelve un mensaje de éxito o error según corresponda
         try{
-            pacienteService.savePaciente(paciente);
+            pacienteService.addPaciente(paciente);
             //Si todo va bien devuelve:Código HTTP 200 OK
             return ResponseEntity.ok().body("Un nuevo Paciente se ha anyadido");
         }
