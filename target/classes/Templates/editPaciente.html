@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Editar Paciente</title>
+</head>
+<body>
+	    <h1>Editar Paciente</h1>
+			<form   th:object="${paciente}"
+				th:action="@{/pacientes/editPaciente}" th:method="put" style="margin: 10px">
+        
+				<p><label>ID</label> <input type="number"
+									th:field="${paciente.id}"
+									autofocus="autofocus" readonly placeholder="ID"/></p>
+		
+				<p><label>Nombre</label> <input type="text"
+									th:field="${paciente.nombre}"
+									autofocus="autofocus" placeholder="Nombre"/> </p>
+
+				<p><label>DNI</label> <input type="text"
+									th:field="${paciente.dni}"
+									autofocus="autofocus" placeholder="DNI"/> </p>
+
+				<p><label>Edad</label> <input type="number"
+									th:field="${paciente.edad}"
+									autofocus="autofocus" placeholder="Edad"/> </p>
+
+				<p><label>Fecha ACV</label> <input type="date"
+									th:field="${paciente.fechaACV}"
+									autofocus="autofocus" placeholder="Fecha ACV"/> </p>
+
+				<p><label>Tipo Ictus</label> <input type="text"
+									th:field="${paciente.tipoIctus}"
+									autofocus="autofocus" placeholder="Tipo Ictus"/> </p>
+
+				<p><label>Area Cerebral Afectada</label> <input type="text"
+									th:field="${paciente.areaCerebralAfectada}"
+									autofocus="autofocus" placeholder="Area Cerebral Afectada"/> </p>
+
+				<p><label>Número de Historial Clínico</label> <input type="number"
+									th:field="${paciente.numHistorialClinico}"
+									readonly placeholder="Número de Historial Clínico"/> </p>
+
+
+				<button type="submit" >Guardar</button>
+					<p th:if="${error}" th:text="${error}"></p>
+					<a th:href="@{/pacientes/listPacientes}" >Atras</a>
+			</form>
+</body>
+</html>

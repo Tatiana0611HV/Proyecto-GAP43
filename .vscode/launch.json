@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-Application<springuma>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.uma.example.springuma.Application",
+            "projectName": "springuma",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

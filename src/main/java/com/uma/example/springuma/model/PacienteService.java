@@ -1,6 +1,7 @@
 package com.uma.example.springuma.model;
 
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.stereotype.Service;
 
@@ -26,7 +27,18 @@ public class PacienteService {
 
     // CREA O ACTUALIZA
     public Paciente addPaciente(Paciente paciente) {
+        paciente.setNumHistorialClinico(generarNumeroHistorialClinico());
         return pacienteRepository.saveAndFlush(paciente);
+    }
+
+    private int generarNumeroHistorialClinico() {
+        for (int intento = 0; intento < 100; intento++) {
+            int numero = ThreadLocalRandom.current().nextInt(100_000_000, 1_000_000_000);
+            if (!pacienteRepository.existsByNumHistorialClinico(numero)) {
+                return numero;
+            }
+        }
+        throw new IllegalStateException("No se pudo generar un número de historial clínico único.");
     }
 
     // ELIMINA
@@ -40,9 +52,14 @@ public class PacienteService {
 
     //ACTUALIZA  //Esto lo he cambiado para que no de error al actualizar un paciente que no existe
     public Paciente updatePaciente(Paciente paciente) {
-        if (paciente.getId() <= 0 || !pacienteRepository.existsById(paciente.getId())) {
-        return null;
-    }
-         return pacienteRepository.saveAndFlush(paciente);
+        if (paciente.getId() <= 0) {
+            return null;
+        }
+        Paciente pacienteExistente = pacienteRepository.findById(paciente.getId()).orElse(null);
+        if (pacienteExistente == null) {
+            return null;
+        }
+        paciente.setNumHistorialClinico(pacienteExistente.getNumHistorialClinico());
+        return pacienteRepository.saveAndFlush(paciente);
     }
 }

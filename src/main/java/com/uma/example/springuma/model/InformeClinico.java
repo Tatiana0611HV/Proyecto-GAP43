@@ -63,4 +63,9 @@ public class InformeClinico
         this.medicionesGap43 = medicionesGap43;
     }
 
+    public void setPaciente(Paciente paciente) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setPaciente'");
+    }
+
 }
