@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
 import  java.util.Date;
 import java.util.List;
 
@@ -77,6 +79,7 @@ public class Paciente {
     public void setNumHistorialClinico(int numHistorialClinico) {
         this.numHistorialClinico = numHistorialClinico;
     }
+    @OneToMany   //importante sino no tenia sentido nada 
     private List<InformeClinico> informesClinicos;
     public List<InformeClinico> getInformesClinicos() {
         return informesClinicos;

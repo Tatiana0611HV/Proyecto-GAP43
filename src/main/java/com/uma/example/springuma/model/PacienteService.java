@@ -14,7 +14,7 @@ public class PacienteService {
         this.pacienteRepository = pacienteRepository;
      }
 
-    // LEE TODO 
+    // LEE LO QUE HAY  
     public List<Paciente> getAllPacientes() {
         return pacienteRepository.findAll();
     }
@@ -38,8 +38,11 @@ public class PacienteService {
         return false;
     }
 
-    //ACTUALIZA
+    //ACTUALIZA  //Esto lo he cambiado para que no de error al actualizar un paciente que no existe
     public Paciente updatePaciente(Paciente paciente) {
-        return pacienteRepository.saveAndFlush(paciente);
+        if (paciente.getId() <= 0 || !pacienteRepository.existsById(paciente.getId())) {
+        return null;
+    }
+         return pacienteRepository.saveAndFlush(paciente);
     }
 }
