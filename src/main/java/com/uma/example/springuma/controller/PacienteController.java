@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletResponse;
 @RequestMapping("/pacientes")
 public class PacienteController {
    private final PacienteService pacienteService;
-
+   //
     @Autowired
     public PacienteController(PacienteService pacienteService) {
         this.pacienteService = pacienteService;

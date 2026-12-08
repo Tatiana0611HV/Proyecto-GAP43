@@ -83,6 +83,7 @@ public class Paciente {
     }
     public void setInformesClinicos(List<InformeClinico> informesClinicos) {
         this.informesClinicos = informesClinicos;
-    } 
+    }
+     
 
 }
