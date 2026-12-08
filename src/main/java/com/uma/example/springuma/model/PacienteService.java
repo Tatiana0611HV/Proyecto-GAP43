@@ -18,7 +18,7 @@ public class PacienteService {
     }
 
     // CREA O ACTUALIZA
-    public Paciente savePaciente(Paciente paciente) {
+    public Paciente addPaciente(Paciente paciente) {
         return pacienteRepository.saveAndFlush(paciente);
     }
 
