@@ -8,6 +8,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 
 @Entity
@@ -52,6 +53,7 @@ public class InformeClinico
     public void setEvaluacionTerapia(String evaluacionTerapia) {
         this.evaluacionTerapia = evaluacionTerapia;
     }
+    @OneToMany //ocurre lo mismo que con la clase paciente sino no se guarda en la base de datos y no tiene sentido
     private List<MedicionGap43> medicionesGap43;
     public List<MedicionGap43> getMedicionesGap43() {
         return medicionesGap43;
@@ -60,6 +62,5 @@ public class InformeClinico
     public void setMedicionesGap43(List<MedicionGap43> medicionesGap43) {
         this.medicionesGap43 = medicionesGap43;
     }
-    
 
 }

@@ -25,6 +25,10 @@ public class PacienteController {
     
     private PacienteService pacienteService;
 
+    public PacienteController(PacienteService pacienteService) {  //Esta es la inyeccion por constructor lo estoy probando y no hay forma
+        this.pacienteService = pacienteService;
+    }
+
     // Devuelve todos los pacientes
     @GetMapping("/pacientes")
     public List<Paciente> getPacientes(){
@@ -52,8 +56,8 @@ public class PacienteController {
         }
     }
     // Actualiza un paciente con el objeto Paciente 
-    @PutMapping("/paciente")
-    public ResponseEntity<?> updatePaciente(Paciente paciente) {
+    @PutMapping("/paciente")  //Faltaba @RequestBody en el backend he podido ver el fallo 
+    public ResponseEntity<?> updatePaciente(@RequestBody Paciente paciente) {
         // Se intenta actualizar el paciente y se devuelve un mensaje de éxito o error según corresponda
         try{
             pacienteService.updatePaciente(paciente);
