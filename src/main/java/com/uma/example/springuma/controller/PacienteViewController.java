@@ -1,4 +1,4 @@
-package com.uma.example.springuma.Controller;
+package com.uma.example.springuma.controller;
 
 import org.springframework.stereotype.Controller;
 
