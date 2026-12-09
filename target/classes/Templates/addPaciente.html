@@ -1,12 +1,25 @@
 <html xmlns:th="https://www.thymeleaf.org">
 <head> 
-    <title>Anyadir Paciente</title>
+    <title>Añadir Paciente</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link href="paciente.css" rel="stylesheet"/>
+    <style>
+        body {
+            background-color: #d6e3f2;
+        }
+        /* Cambia el formato de la letra del título */
+        h1 {
+            color: #263746;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 48px;
+            font-weight: 500;
+        }
+    </style>
 </head>
    
 <body>
-	<h1>Anyadir Paciente</h1>
+   
+	<h1>Añadir Paciente</h1>
  
     <form th:action="@{/pacientes/addPaciente}" th:object="${paciente}" th:method="post">
     	<p>Nombre: <input type="text" th:field="*{nombre}" /></p>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inicio - Gestión de Pacientes ACV</title>
+
+<!-- jQuery y Bootstrap 3.3.7 (igual que en tu vista de Pacientes) -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<style>
+	body {
+        /* Ajusta el color de fondo de la página */
+		background-color: #d6e3f2;
+		color: #263746;
+	}
+    
+	.jumbotron {
+        /* Ajusta el tamaño y color de Sistema de Gestión de Pacientes ACV */
+		background-color: #d6e3f2;
+		border: 1px solid #d6e3f2;
+		margin-top: 25px;
+		text-align: center;
+	}
+
+	.jumbotron h2 {
+		font-size: 48px; /* Ajusta el tamaño del texto */
+	}
+
+	.navbar-default {
+        /* Ajusta el color de fondo de la barra de navegación */
+		background-color: #40566d;
+		border-color: #34495e;
+	}
+
+	.navbar-default .navbar-brand,
+	.navbar-default .navbar-nav > li > a {
+		color: #f5f7fa;
+	}
+
+	.navbar-default .navbar-nav > li > a:hover,
+	.navbar-default .navbar-nav > li > a:focus,
+	.navbar-default .navbar-nav > .active > a,
+	.navbar-default .navbar-nav > .active > a:hover,
+	.navbar-default .navbar-nav > .active > a:focus {
+		background-color: #34495e;
+		color: #ffffff;
+	}
+
+	.panel-default > .panel-heading {
+		background-color: #586f86;
+		border-color: #586f86;
+		color: #ffffff;
+		font-size: 16px;
+	}
+    /*Ajusta el tamaño de las tarjetas Alta de Historial Clínico y Listado Pacientes, para que ambas tengan el mismo tamaño y quede simétrico */
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.row > [class*="col-"] {
+		display: flex;
+	}
+
+	.row .panel {
+		width: 100%;
+	}
+</style>
+</head>
+<body>
+
+	<!-- Barra de navegación superior -->
+	<nav class="navbar navbar-default navbar-static-top">
+		<div class="container">
+			<div class="navbar-header">
+                <!-- Ajusta el nombre de la barra de navegación; es solo texto -->
+				<span class="navbar-brand">Unidad de Neurología - ACV</span>
+			</div>
+			<ul class="nav navbar-nav navbar-right">
+                <!-- Ajusta los enlaces de la barra de navegación; el primero es el que se está utilizando, y los otros dos son enlaces a lista pacientes y añadir paciente -->
+				<li class="active"><a th:href="@{/}">Inicio</a></li>
+				<li><a th:href="@{/pacientes/listPacientes}">Pacientes</a></li>
+				<li><a th:href="@{/pacientes/addPaciente}">Nuevo Paciente</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<div class="container">
+		<!-- Bloque principal de bienvenida -->
+		<div class="jumbotron">
+			<h2>Sistema de Gestión de Pacientes ACV</h2>
+		</div>
+
+		<!-- Accesos directos en 2 columnas -->
+		<div class="row">
+			<div class="col-md-6">
+				<div class="panel panel-default">
+					<div class="panel-heading"><strong>Listado Pacientes</strong></div>
+					<div class="panel-body">
+						<p>Consulta los pacientes registrados, su información asociada y actualiza sus datos.</p>
+                        <!-- Salto de linea para que el botón no quede pegado al texto -->
+						<br />
+                        <!-- Botón para entrar a lista de pacientes -->
+						<a class="btn btn-sm btn-primary" th:href="@{/pacientes/listPacientes}">Entrar a Pacientes</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="panel panel-default">
+					<div class="panel-heading"><strong>Alta de Historial Clínico</strong></div>
+					<div class="panel-body">
+						<p>Registra un nuevo ingreso indicando DNI, fecha del ACV, tipo de ictus y número de historial.</p>
+						<!-- Salto de linea para que el botón no quede pegado al texto -->
+						<br />
+						<!-- Botón para registrar un nuevo paciente -->
+						<a class="btn btn-sm btn-primary" th:href="@{/pacientes/addPaciente}">Registrar Paciente</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</body>
+</html>
