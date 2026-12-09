@@ -23,25 +23,25 @@ public class PacienteViewController {
         this.pacienteService = pacienteService;
     }
 
-    /*---Devuelve el formulario para listar las cuentas del sistema---*/
+    /*---Devuelve el formulario para listar los pacientes del sistema---*/
     @GetMapping("/listPacientes")
     public String listPacienteView(Model model) {
         model.addAttribute("pacientes", pacienteService.getAllPacientes());
         return "listPacientes";
     }
-    	/*---Devuelve el formulario para anyadir una nueva cuenta con una cuenta vacia---*/
+    /*---Devuelve el formulario para añadir una nuevo paciente con un paciente vacio---*/
     @GetMapping("/addPaciente")
     public String addPacienteView(Model model) {
         model.addAttribute("paciente", new Paciente());
         return "addPaciente";   
     }
-
+    /*---Crea un nuevo paciente---*/
     @PostMapping("/addPaciente")
     public String createPaciente(@ModelAttribute Paciente paciente) {
         pacienteService.addPaciente(paciente);
         return "redirect:/pacientes/listPacientes";
     }
-
+    /*---Devuelve el formulario para editar un Paciente---*/
     @PutMapping("/editPaciente")
     public String updatePaciente(@ModelAttribute Paciente paciente, Model model) {
         if (pacienteService.updatePaciente(paciente) == null) {
@@ -51,7 +51,7 @@ public class PacienteViewController {
         return "redirect:/pacientes/listPacientes";
     }
 
-    	/*---Devuelve el formulario para editar una Cuenta---*/
+    	/*---Devuelve el formulario para editar un Paciente---*/
     @GetMapping("/editPaciente/{id}")
     public String editPacienteView(@PathVariable("id") Long id, Model model) {
         model.addAttribute("paciente", pacienteService.getPacienteById(id));
