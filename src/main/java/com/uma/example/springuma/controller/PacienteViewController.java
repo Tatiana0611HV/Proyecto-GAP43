@@ -58,6 +58,11 @@ public class PacienteViewController {
         return "editPaciente";
     }
 
+    //Para ver la plantilla de la interfaz
+    @GetMapping("/Interfaz")
+    public String mostrarInterfaz() {
+    return "Interfaz";
+}
 
    
 

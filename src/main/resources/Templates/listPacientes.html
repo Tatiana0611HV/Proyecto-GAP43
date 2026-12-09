@@ -14,10 +14,35 @@
 	rel="stylesheet"></link>
 <script
 	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<style>
+	/* Ajusta el color de fondo de la página */
+	body {
+		background-color: #d6e3f2;
+	}
+	/* Ajusta el color de fondo de la cabecera del panel */
+	.panel-default > .panel-heading {
+		background-color: #40566d;
+		border-color: #34495e;
+		color: #ffffff;
+	}
+	/* Mantiene la tabla blanca sobre el fondo azul claro del panel */
+	.panel-body {
+		background-color: #d6e3f2;
+	}
+	.panel-body .table {
+		background-color: #ffffff;
+	}
+	/* Ajusta el color de fondo del pie del panel */
+	.panel-footer {
+		background-color: #40566d;
+		border-color: #34495e;
+	}
+</style>
 </head>
 <body>
 	<div class="panel panel-default">
 		<div class="panel-heading">
+			<!-- Negrita para el título de la página -->
 			<strong>Pacientes</strong>
 		</div>
 		<div class="panel-body">
@@ -76,8 +101,10 @@
 			<strong>Error </strong> Error al crear el paciente.
 		</div>
 		<div class="panel-footer">
-			<a class="btn btn-sm btn-success" th:href="@{/pacientes/addPaciente}">Nuevo Paciente</a> 
-            <a class="btn btn-sm btn-primary" th:href="@{/}">Atrás</a>
+			<!-- Estos son los botones del panel y tenemos añadir paciente que va a add paciente
+			 y atrás que vuelve a la interfaz principal-->
+			<a class="btn btn-sm btn-primary" th:href="@{/pacientes/addPaciente}">Nuevo Paciente</a> 
+            <a class="btn btn-sm btn-primary" th:href="@{/pacientes/Interfaz}">Atrás</a>
 		</div>
 	</div>
 </body>
