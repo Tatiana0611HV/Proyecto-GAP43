@@ -1,0 +1,4 @@
+# Sin esto nos da error al subir a github
+* text=auto
+mvnw text eol=lf
+*.cmd text eol=crlf

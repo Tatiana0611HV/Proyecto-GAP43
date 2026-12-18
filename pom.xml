@@ -67,7 +67,7 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.5.2</version>
 			</plugin>
-			<!--Implementamos Jacoco-->
+			<!-- JaCoCo: el informe se genera justo despues de los tests, asi que "mvn test" ya crea target/site/jacoco/index.html -->
 			<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
@@ -80,7 +80,7 @@
 					</execution>
 					<execution>
 						<id>report</id>
-						<phase>prepare-package</phase>
+						<phase>test</phase>
 						<goals>
 							<goal>report</goal>
 						</goals>

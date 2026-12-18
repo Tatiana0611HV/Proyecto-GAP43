@@ -1,0 +1,13 @@
+#Sin esto nos da error al subir a github
+# Carpeta de compilacion y de informes (se regenera con Maven)
+target/
+
+# Base de datos local H2 (contiene datos de pacientes)
+database.mv.db
+
+# Ficheros de sistema y de editor
+.DS_Store
+.vscode/
+.idea/
+.classpath
+.project
