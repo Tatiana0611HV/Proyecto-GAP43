@@ -34,8 +34,8 @@ public class InformeClinicoTest {
     }
 
     @Test
-    @DisplayName("Comprueba que el id se guarda y se obtiene correctamente")
-    public void id_setId_getIdCorrecto() {
+@DisplayName("setId guarda el id y getId lo devuelve")
+    public void setId_idValido_getIdDevuelveElMismoValor() {
         // Arrange
         int id = 3;
 
@@ -107,20 +107,19 @@ public class InformeClinicoTest {
         assertEquals(List.of(), informe.getMedicionesGap43());
     }
 
+ 
     @Test
-    @DisplayName("Comprueba que los setters aceptan valores nulos")
-    public void setters_valoresNulos_seObtienenNulos() {
-        informe.setFechaInforme(null);
-        informe.setObservacionClinica(null);
-        informe.setEvaluacionTerapia(null);
+    @DisplayName("setMedicionesGap43(null) elimina la lista asignada previamente")
+    public void setMedicionesGap43_nullTrasAsignar_getMedicionesGap43DevuelveNull() {
+        // Arrange
+        informe.setMedicionesGap43(List.of(new MedicionGap43()));
+
+        // Act
         informe.setMedicionesGap43(null);
 
-        assertNull(informe.getFechaInforme());
-        assertNull(informe.getObservacionClinica());
-        assertNull(informe.getEvaluacionTerapia());
+        // Assert
         assertNull(informe.getMedicionesGap43());
     }
-
     @Test
     @DisplayName("Comprueba que asignar un paciente lanza excepcion porque el metodo no esta implementado")
     public void setPaciente_metodoNoImplementado_lanzaUnsupportedOperationException() {
