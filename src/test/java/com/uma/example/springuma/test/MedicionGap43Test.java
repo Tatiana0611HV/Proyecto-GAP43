@@ -45,4 +45,18 @@ public class MedicionGap43Test {
         // Assert
         assertEquals(fecha, medicion.getFechaMedicion());
     }
+
+    //Verificar que al llamar a setFechaMedicion(null) se borra la fecha que tenía guardada antes.
+    @Test
+    @DisplayName("Comprueba que la fecha de la medicion se puede limpiar con null")
+    public void setFechaMedicion_FechaNulaTrasAsignacion_DevuelveNull(){
+        // Arrange
+        medicion.setFechaMedicion(LocalDateTime.of(2026, 11, 15, 9, 0));
+
+        // Act
+        medicion.setFechaMedicion(null);
+
+        // Assert
+        assertNull(medicion.getFechaMedicion());
+    }
 }

@@ -37,7 +37,13 @@ public class PacienteViewController {
     }
     /*---Crea un nuevo paciente---*/
     @PostMapping("/addPaciente")
-    public String createPaciente(@ModelAttribute Paciente paciente) {
+    public String createPaciente(@ModelAttribute Paciente paciente, Model model) {
+        // Verifica si el DNI ya existe y muestra un mensaje de error si es así
+        if (pacienteService.existsByDni(paciente.getDni())) {
+            model.addAttribute("error", "Ya existe un paciente con ese DNI.");
+            model.addAttribute("paciente", paciente);
+            return "addPaciente";
+        }
         pacienteService.addPaciente(paciente);
         return "redirect:/pacientes/listPacientes";
     }

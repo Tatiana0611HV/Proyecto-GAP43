@@ -22,11 +22,25 @@ public class PacienteService {
 
     // LEE POR ID
     public Paciente getPacienteById(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("El id no puede ser null.");
+        }
         return pacienteRepository.findById(id).orElse(null);
+    }
+
+    // VERIFICA SI EXISTE POR DNI
+    public boolean existsByDni(String dni) {
+        if (dni == null) {
+            throw new IllegalArgumentException("El DNI no puede ser null.");
+        }
+        return pacienteRepository.existsByDni(dni);
     }
 
     // CREA O ACTUALIZA
     public Paciente addPaciente(Paciente paciente) {
+        if (paciente == null) {
+            throw new IllegalArgumentException("El paciente no puede ser null.");
+        }
         paciente.setNumHistorialClinico(generarNumeroHistorialClinico());
         return pacienteRepository.saveAndFlush(paciente);
     }
@@ -43,6 +57,9 @@ public class PacienteService {
 
     // ELIMINA
     public boolean deletePaciente(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("El id no puede ser null.");
+        }
         if (pacienteRepository.existsById(id)) {
             pacienteRepository.deleteById(id);
             return true;
@@ -52,6 +69,9 @@ public class PacienteService {
 
     //ACTUALIZA  //Esto lo he cambiado para que no de error al actualizar un paciente que no existe
     public Paciente updatePaciente(Paciente paciente) {
+        if (paciente == null) {
+            throw new IllegalArgumentException("El paciente no puede ser null.");
+        }
         if (paciente.getId() <= 0) {
             return null;
         }

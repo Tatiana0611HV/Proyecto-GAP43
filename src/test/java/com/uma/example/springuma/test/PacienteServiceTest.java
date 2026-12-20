@@ -7,33 +7,31 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import com.uma.example.springuma.Repository.PacienteRepository;
 import com.uma.example.springuma.model.Paciente;
 import com.uma.example.springuma.model.PacienteService;
 
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
-
 @ExtendWith(MockitoExtension.class)
-
 public class PacienteServiceTest {
-     @Mock
+    @Mock
     private PacienteRepository pacienteRepository;
 
     @InjectMocks
@@ -42,8 +40,8 @@ public class PacienteServiceTest {
     // ---------------------------------------------------------------- getAllPacientes
 
     @Test
-    @DisplayName("Comprueba que si no hay pacientes se obtiene una lista vacia")
-    public void getAllPacientes_sinPacientes_listaVacia() {
+    @DisplayName("Si el repositorio esta vacio, getAllPacientes devuelve una lista vacia")
+    public void getAllPacientes_repositorioVacio_devuelveListaVacia() {
         // Arrange
         when(pacienteRepository.findAll()).thenReturn(List.of());
 
@@ -61,13 +59,14 @@ public class PacienteServiceTest {
         // Arrange
         Paciente p1 = new Paciente();
         Paciente p2 = new Paciente();
-        when(pacienteRepository.findAll()).thenReturn(Arrays.asList(p1, p2));
+        List<Paciente> pacientes = List.of(p1, p2);
+        when(pacienteRepository.findAll()).thenReturn(pacientes);
 
         // Act
         List<Paciente> resultado = pacienteService.getAllPacientes();
 
         // Assert
-        assertEquals(2, resultado.size());
+        assertEquals(pacientes, resultado);
         verify(pacienteRepository).findAll();
     }
 
@@ -103,7 +102,63 @@ public class PacienteServiceTest {
         verify(pacienteRepository).findById(99L);
     }
 
+    @Test
+    @DisplayName("getPacienteById con id null lanza IllegalArgumentException sin consultar el repositorio")
+    public void getPacienteById_idNulo_lanzaIllegalArgumentException() {
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> pacienteService.getPacienteById(null));
+        verifyNoInteractions(pacienteRepository);
+    }
+
+    // ---------------------------------------------------------------- existsByDni
+
+    @Test
+    @DisplayName("Si el DNI existe, existsByDni devuelve true")
+    public void existsByDni_dniExistente_devuelveTrue() {
+        // Arrange
+        String dni = "12345678Z";
+        when(pacienteRepository.existsByDni(dni)).thenReturn(true);
+
+        // Act
+        boolean resultado = pacienteService.existsByDni(dni);
+
+        // Assert
+        assertTrue(resultado);
+        verify(pacienteRepository).existsByDni(dni);
+    }
+
+    @Test
+    @DisplayName("Si el DNI no existe, existsByDni devuelve false")
+    public void existsByDni_dniNoExistente_devuelveFalse() {
+        // Arrange
+        String dni = "87654321X";
+        when(pacienteRepository.existsByDni(dni)).thenReturn(false);
+
+        // Act
+        boolean resultado = pacienteService.existsByDni(dni);
+
+        // Assert
+        assertFalse(resultado);
+        verify(pacienteRepository).existsByDni(dni);
+    }
+
+    @Test
+    @DisplayName("existsByDni con DNI null lanza IllegalArgumentException sin consultar el repositorio")
+    public void existsByDni_dniNulo_lanzaIllegalArgumentException() {
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> pacienteService.existsByDni(null));
+        verifyNoInteractions(pacienteRepository);
+    }
+
     // ---------------------------------------------------------------- addPaciente
+
+    @Test
+    @DisplayName("addPaciente con paciente null lanza IllegalArgumentException sin consultar el repositorio")
+    public void addPaciente_pacienteNulo_lanzaIllegalArgumentException() {
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> pacienteService.addPaciente(null));
+        verifyNoInteractions(pacienteRepository);
+    }
 
     @Test
     @DisplayName("Comprueba que al anadir un paciente se le asigna un numero de historial de 9 cifras y se guarda")
@@ -137,8 +192,33 @@ public class PacienteServiceTest {
 
         // Assert
         assertSame(paciente, resultado);
-        verify(pacienteRepository, times(2)).existsByNumHistorialClinico(anyInt());
+        ArgumentCaptor<Integer> numerosConsultados = ArgumentCaptor.forClass(Integer.class);
+        verify(pacienteRepository, times(2))
+                .existsByNumHistorialClinico(numerosConsultados.capture());
+        List<Integer> intentos = numerosConsultados.getAllValues();
+        assertEquals(intentos.get(1).intValue(), resultado.getNumHistorialClinico());
         verify(pacienteRepository).saveAndFlush(paciente);
+    }
+
+    @Test
+    @DisplayName("addPaciente propaga el fallo del repositorio al guardar")
+    public void addPaciente_saveAndFlushFalla_propagaExcepcion() {
+        // Arrange
+        Paciente paciente = new Paciente();
+        DataIntegrityViolationException fallo =
+                new DataIntegrityViolationException("DNI duplicado");
+        when(pacienteRepository.existsByNumHistorialClinico(anyInt())).thenReturn(false);
+        when(pacienteRepository.saveAndFlush(paciente)).thenThrow(fallo);
+
+        // Act
+        DataIntegrityViolationException resultado = assertThrows(
+                DataIntegrityViolationException.class, () -> pacienteService.addPaciente(paciente));
+
+        // Assert
+        assertSame(fallo, resultado);
+        verify(pacienteRepository).existsByNumHistorialClinico(paciente.getNumHistorialClinico());
+        verify(pacienteRepository).saveAndFlush(paciente);
+        verifyNoMoreInteractions(pacienteRepository);
     }
 
     @Test
@@ -149,13 +229,29 @@ public class PacienteServiceTest {
         when(pacienteRepository.existsByNumHistorialClinico(anyInt())).thenReturn(true);
 
         // Act & Assert
-        assertThrows(IllegalStateException.class, () -> pacienteService.addPaciente(paciente));
+        IllegalStateException excepcion = assertThrows(
+                IllegalStateException.class, () -> pacienteService.addPaciente(paciente));
+        assertEquals(
+                "No se pudo generar un número de historial clínico único.",
+                excepcion.getMessage());
 
-        verify(pacienteRepository, times(100)).existsByNumHistorialClinico(anyInt());
-        verify(pacienteRepository, never()).saveAndFlush(paciente);
+        ArgumentCaptor<Integer> numerosConsultados = ArgumentCaptor.forClass(Integer.class);
+        verify(pacienteRepository, times(100))
+                .existsByNumHistorialClinico(numerosConsultados.capture());
+        assertTrue(numerosConsultados.getAllValues().stream()
+                .allMatch(numero -> numero >= 100_000_000 && numero < 1_000_000_000));
+        verifyNoMoreInteractions(pacienteRepository);
     }
 
     // ---------------------------------------------------------------- deletePaciente
+
+    @Test
+    @DisplayName("deletePaciente con id null lanza IllegalArgumentException sin consultar el repositorio")
+    public void deletePaciente_idNulo_lanzaIllegalArgumentException() {
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> pacienteService.deletePaciente(null));
+        verifyNoInteractions(pacienteRepository);
+    }
 
     @Test
     @DisplayName("Comprueba que se elimina un paciente existente y se devuelve true")
@@ -184,10 +280,18 @@ public class PacienteServiceTest {
         // Assert
         assertFalse(resultado);
         verify(pacienteRepository).existsById(99L);
-        verify(pacienteRepository, never()).deleteById(99L);
+        verifyNoMoreInteractions(pacienteRepository);
     }
 
     // ---------------------------------------------------------------- updatePaciente
+
+    @Test
+    @DisplayName("updatePaciente con paciente null lanza IllegalArgumentException sin consultar el repositorio")
+    public void updatePaciente_pacienteNulo_lanzaIllegalArgumentException() {
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> pacienteService.updatePaciente(null));
+        verifyNoInteractions(pacienteRepository);
+    }
 
     @Test
     @DisplayName("Comprueba que actualizar un paciente con id 0 devuelve null sin consultar la base de datos")
@@ -201,7 +305,7 @@ public class PacienteServiceTest {
 
         // Assert
         assertNull(resultado);
-        verifyNoMoreInteractions(pacienteRepository);
+        verifyNoInteractions(pacienteRepository);
     }
 
     @Test
@@ -216,7 +320,7 @@ public class PacienteServiceTest {
 
         // Assert
         assertNull(resultado);
-        verifyNoMoreInteractions(pacienteRepository);
+        verifyNoInteractions(pacienteRepository);
     }
 
     @Test
@@ -233,7 +337,7 @@ public class PacienteServiceTest {
         // Assert
         assertNull(resultado);
         verify(pacienteRepository).findById(99L);
-        verify(pacienteRepository, never()).saveAndFlush(paciente);
+        verifyNoMoreInteractions(pacienteRepository);
     }
 
     @Test
@@ -261,5 +365,33 @@ public class PacienteServiceTest {
         assertEquals("Nombre nuevo", resultado.getNombre());
         verify(pacienteRepository).findById(1L);
         verify(pacienteRepository).saveAndFlush(actualizado);
+    }
+
+    @Test
+    @DisplayName("updatePaciente propaga el fallo del repositorio al guardar")
+    public void updatePaciente_saveAndFlushFalla_propagaExcepcion() {
+        // Arrange
+        Paciente existente = new Paciente();
+        existente.setId(1L);
+        existente.setNumHistorialClinico(123456789);
+
+        Paciente actualizado = new Paciente();
+        actualizado.setId(1L);
+        DataIntegrityViolationException fallo =
+                new DataIntegrityViolationException("Fallo de persistencia");
+        when(pacienteRepository.findById(1L)).thenReturn(Optional.of(existente));
+        when(pacienteRepository.saveAndFlush(actualizado)).thenThrow(fallo);
+
+        // Act
+        DataIntegrityViolationException resultado = assertThrows(
+                DataIntegrityViolationException.class,
+                () -> pacienteService.updatePaciente(actualizado));
+
+        // Assert
+        assertSame(fallo, resultado);
+        assertEquals(123456789, actualizado.getNumHistorialClinico());
+        verify(pacienteRepository).findById(1L);
+        verify(pacienteRepository).saveAndFlush(actualizado);
+        verifyNoMoreInteractions(pacienteRepository);
     }
 }

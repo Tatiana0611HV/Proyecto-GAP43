@@ -26,17 +26,29 @@ public class PacienteTest {
     // Prueba unitaria para comprobar que un paciente recién creado tiene los valores por defecto
     @Test
     @DisplayName("Comprueba que un paciente recien creado tiene los valores por defecto")
-    public void paciente_constructorVacio_valoresPorDefecto() {
+    public void constructorVacio_paciente_valoresPorDefecto() {
         // Comenzamos (paciente creado en setUp)
         long id = paciente.getId();
         String nombre = paciente.getNombre();
         int edad = paciente.getEdad();
+        String dni = paciente.getDni();
+        Date fechaACV = paciente.getFechaACV();
+        String tipoIctus = paciente.getTipoIctus();
+        String areaCerebralAfectada = paciente.getAreaCerebralAfectada();
+        int numHistorialClinico = paciente.getNumHistorialClinico();
+        List<InformeClinico> informesClinicos = paciente.getInformesClinicos();
 
         // Assert
         // Comprobamos que los valores por defecto son correctos
         assertEquals(0L, id);
         assertNull(nombre);
         assertEquals(0, edad);
+        assertNull(dni);
+        assertNull(fechaACV);
+        assertNull(tipoIctus);
+        assertNull(areaCerebralAfectada);
+        assertEquals(0, numHistorialClinico);
+        assertNull(informesClinicos);
     }
 
     // Prueba unitaria para comprobar que el id se guarda y se obtiene correctamente
@@ -95,10 +107,10 @@ public class PacienteTest {
     }
 
     @Test
-    @DisplayName("Comprueba que la fecha del ACV se guarda y se obtiene correctamente")
-    public void fechaACV_setFechaACV_getFechaACVCorrecta() {
+    @DisplayName("setFechaACV guarda y devuelve la fecha fija asignada")
+    public void setFechaACV_fechaFija_getFechaACVCorrecta() {
         // Arrange
-        Date fecha = new Date();
+        Date fecha = new Date(0L);
 
         // Act
         paciente.setFechaACV(fecha);
@@ -158,5 +170,102 @@ public class PacienteTest {
         // Assert
         assertEquals(informes, paciente.getInformesClinicos());
         assertEquals(2, paciente.getInformesClinicos().size());
+    }
+
+    @Test
+    @DisplayName("setNombre(null) deja en null el nombre previamente asignado")
+    public void setNombre_nullDespuesDeAsignar_getNombreNulo() {
+        // Arrange
+        String nombre = "Paciente de prueba";
+        paciente.setNombre(nombre);
+
+        // Act
+        paciente.setNombre(null);
+
+        // Assert
+        assertNull(paciente.getNombre());
+    }
+
+    @Test
+    @DisplayName("setDni(null) deja en null el DNI previamente asignado")
+    public void setDni_nullDespuesDeAsignar_getDniNulo() {
+        // Arrange
+        String dni = "12345678Z";
+        paciente.setDni(dni);
+
+        // Act
+        paciente.setDni(null);
+
+        // Assert
+        assertNull(paciente.getDni());
+    }
+
+    @Test
+    @DisplayName("setFechaACV(null) deja en null la fecha previamente asignada")
+    public void setFechaACV_nullDespuesDeAsignar_getFechaACVNula() {
+        // Arrange
+        Date fecha = new Date(0L);
+        paciente.setFechaACV(fecha);
+
+        // Act
+        paciente.setFechaACV(null);
+
+        // Assert
+        assertNull(paciente.getFechaACV());
+    }
+
+    @Test
+    @DisplayName("setTipoIctus(null) deja en null el tipo previamente asignado")
+    public void setTipoIctus_nullDespuesDeAsignar_getTipoIctusNulo() {
+        // Arrange
+        String tipo = "Isquemico";
+        paciente.setTipoIctus(tipo);
+
+        // Act
+        paciente.setTipoIctus(null);
+
+        // Assert
+        assertNull(paciente.getTipoIctus());
+    }
+
+    @Test
+    @DisplayName("setAreaCerebralAfectada(null) deja en null el area previamente asignada")
+    public void setAreaCerebralAfectada_nullDespuesDeAsignar_getAreaCerebralAfectadaNula() {
+        // Arrange
+        String area = "Arteria cerebral media";
+        paciente.setAreaCerebralAfectada(area);
+
+        // Act
+        paciente.setAreaCerebralAfectada(null);
+
+        // Assert
+        assertNull(paciente.getAreaCerebralAfectada());
+    }
+
+    @Test
+    @DisplayName("setInformesClinicos(null) deja en null la lista previamente asignada")
+    public void setInformesClinicos_nullDespuesDeAsignar_getInformesClinicosNulos() {
+        // Arrange
+        List<InformeClinico> informes = List.of(new InformeClinico());
+        paciente.setInformesClinicos(informes);
+
+        // Act
+        paciente.setInformesClinicos(null);
+
+        // Assert
+        assertNull(paciente.getInformesClinicos());
+    }
+
+    @Test
+    @DisplayName("setInformesClinicos(List.of()) devuelve una lista vacia")
+    public void setInformesClinicos_listaVacia_getterDevuelveListaVacia() {
+        // Arrange
+        List<InformeClinico> informesVacios = List.of();
+
+        // Act
+        paciente.setInformesClinicos(informesVacios);
+
+        // Assert
+        assertEquals(informesVacios, paciente.getInformesClinicos());
     }
 }
