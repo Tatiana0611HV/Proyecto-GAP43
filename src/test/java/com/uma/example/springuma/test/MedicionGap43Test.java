@@ -47,9 +47,9 @@ public class MedicionGap43Test {
     }
 
     //Verificar que al llamar a setFechaMedicion(null) se borra la fecha que tenía guardada antes.
-    @Test
-    @DisplayName("Comprueba que la fecha de la medicion se puede limpiar con null")
-    public void setFechaMedicion_FechaNulaTrasAsignacion_DevuelveNull(){
+     @Test
+    @DisplayName("setFechaMedicion(null) elimina la fecha asignada previamente")
+    public void setFechaMedicion_nullTrasAsignar_getFechaMedicionDevuelveNull(){
         // Arrange
         medicion.setFechaMedicion(LocalDateTime.of(2026, 11, 15, 9, 0));
 
