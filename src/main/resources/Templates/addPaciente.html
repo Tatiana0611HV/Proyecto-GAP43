@@ -22,6 +22,8 @@
 	<h1>Añadir Paciente</h1>
  
     <form th:action="@{/pacientes/addPaciente}" th:object="${paciente}" th:method="post">
+        
+	    <p th:if="${error}" th:text="${error}" role="alert" style="color: #b00020;"></p>
     	<p>Nombre: <input type="text" th:field="*{nombre}" /></p>
         <p>DNI: <input type="text" th:field="*{dni}" /></p>
         <p>Edad: <input type="number" th:field="*{edad}" /></p>

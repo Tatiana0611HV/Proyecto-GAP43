@@ -1,6 +1,7 @@
 package com.uma.example.springuma.test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.LocalDateTime;
@@ -20,6 +21,16 @@ public class InformeClinicoTest {
     @BeforeEach
     public void setUp() {
         informe = new InformeClinico();
+    }
+
+    @Test
+    @DisplayName("Comprueba que un informe recien creado tiene los valores por defecto")
+    public void informe_constructorVacio_valoresPorDefecto() {
+        assertEquals(0, informe.getId());
+        assertNull(informe.getFechaInforme());
+        assertNull(informe.getObservacionClinica());
+        assertNull(informe.getEvaluacionTerapia());
+        assertNull(informe.getMedicionesGap43());
     }
 
     @Test
@@ -86,6 +97,28 @@ public class InformeClinicoTest {
         // Assert
         assertEquals(mediciones, informe.getMedicionesGap43());
         assertEquals(2, informe.getMedicionesGap43().size());
+    }
+
+    @Test
+    @DisplayName("Comprueba que se puede asignar una lista vacia de mediciones")
+    public void mediciones_setListaVacia_getListaVacia() {
+        informe.setMedicionesGap43(List.of());
+
+        assertEquals(List.of(), informe.getMedicionesGap43());
+    }
+
+    @Test
+    @DisplayName("Comprueba que los setters aceptan valores nulos")
+    public void setters_valoresNulos_seObtienenNulos() {
+        informe.setFechaInforme(null);
+        informe.setObservacionClinica(null);
+        informe.setEvaluacionTerapia(null);
+        informe.setMedicionesGap43(null);
+
+        assertNull(informe.getFechaInforme());
+        assertNull(informe.getObservacionClinica());
+        assertNull(informe.getEvaluacionTerapia());
+        assertNull(informe.getMedicionesGap43());
     }
 
     @Test
